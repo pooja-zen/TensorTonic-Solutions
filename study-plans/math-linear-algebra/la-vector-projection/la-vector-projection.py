@@ -4,8 +4,11 @@ def vector_projection(u: list, v: list) -> np.ndarray:
     """
     Returns the float64 projection of u onto v.
     """
-    p = np.zeros((len(u)),dtype=float)
-    for i in range (0,len(u)):
-        p[i] = float(np.dot(u,v)/np.dot(v,v) * v[i])
+    num = np.dot(u,v)
+    denom = np.dot(v,v)
+
+    result = np.zeros((len(v)))
+    for i in range (0,len(v)):
+        result[i] = num/denom * v[i]
         
-    return p
+    return result
